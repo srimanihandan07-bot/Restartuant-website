@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mosaic Kitchen – Multi-Cuisine Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAFAF8; --surface: #FFFFFF; --text: #1A1A18; --muted: #6B6B65;
+    --accent: #3B6D11; --accent-light: #EAF3DE; --accent-mid: #639922;
+    --border: rgba(26,26,24,0.1); --gold: #BA7517;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --r: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,250,248,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: 0.02em; color: var(--text); text-decoration: none; }
+  .nav-logo span { color: var(--accent); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .cart-btn { background: var(--text); color: white; border: none; padding: 0.5rem 1.25rem; border-radius: 100px; font-family: var(--sans); font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: opacity 0.2s; }
+  .cart-btn:hover { opacity: 0.8; }
+  .cart-count { background: var(--accent-mid); color: white; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 500; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 60%, #EAF3DE55 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 6px 16px; border-radius: 100px; margin-bottom: 2rem; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(52px, 8vw, 96px); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1.5rem; }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero p { max-width: 480px; color: var(--muted); font-size: 16px; margin-bottom: 2.5rem; line-height: 1.75; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { background: var(--accent); color: white; padding: 0.8rem 2rem; border-radius: 100px; text-decoration: none; font-size: 15px; font-weight: 500; transition: opacity 0.2s; border: none; cursor: pointer; font-family: var(--sans); display: inline-block; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0.8rem 2rem; border-radius: 100px; text-decoration: none; font-size: 15px; font-weight: 400; transition: background 0.2s; display: inline-block; }
+  .btn-outline:hover { background: var(--accent-light); }
+  .hero-scroll { margin-top: 5rem; display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 13px; gap: 8px; }
+  .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--border), transparent); }
+
+  /* STATS */
+  .stats-bar { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem; display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: var(--serif); font-size: 36px; font-weight: 600; color: var(--text); line-height: 1; }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* SECTION */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-header { margin-bottom: 3rem; }
+  .section-tag { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(32px, 4vw, 50px); font-weight: 300; line-height: 1.15; letter-spacing: -0.01em; }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* MENU */
+  .menu-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; border-bottom: 1px solid var(--border); }
+  .tab-btn { padding: 0.6rem 1.25rem; border: none; background: none; cursor: pointer; font-family: var(--sans); font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s, border-color 0.2s; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+  .tab-btn:hover { color: var(--text); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+  .menu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.25rem; display: flex; gap: 1rem; transition: box-shadow 0.2s, transform 0.2s; }
+  .menu-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.07); transform: translateY(-2px); }
+  .dish-emoji { width: 56px; height: 56px; background: var(--accent-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .dish-info { flex: 1; }
+  .dish-name { font-weight: 500; font-size: 15px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+  .dish-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .dish-footer { display: flex; align-items: center; justify-content: space-between; }
+  .dish-price { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--text); }
+  .add-btn { width: 32px; height: 32px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s, transform 0.1s; line-height: 1; }
+  .add-btn:hover { opacity: 0.85; }
+  .add-btn:active { transform: scale(0.92); }
+  .veg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .veg-dot.veg { background: #3B6D11; }
+  .veg-dot.non { background: #A32D2D; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual { background: var(--accent-light); border-radius: 20px; padding: 3rem; display: flex; align-items: center; justify-content: center; aspect-ratio: 4/3; }
+  .plate-art { font-size: 88px; line-height: 1; }
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .feature-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .feature-icon { width: 36px; height: 36px; background: var(--accent-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .feature-text h4 { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .feature-text p { font-size: 13px; color: var(--muted); }
+
+  /* REVIEWS */
+  .testimonials { background: var(--surface); }
+  .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .review-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); padding: 1.5rem; }
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 1rem; }
+  .review-text { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+  .review-author { font-size: 13px; font-weight: 500; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .info-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+  .info-icon { font-size: 18px; }
+  .info-text h4 { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .info-text p { font-size: 13px; color: var(--muted); }
+  .map-placeholder { background: var(--accent-light); border-radius: var(--r); height: 280px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); flex-direction: column; gap: 0.75rem; }
+  .map-placeholder p { font-size: 13px; color: var(--muted); }
+
+  /* FOOTER */
+  footer { background: var(--text); color: white; padding: 3rem 2rem; text-align: center; }
+  footer .foot-logo { font-family: var(--serif); font-size: 28px; font-weight: 300; letter-spacing: 0.02em; margin-bottom: 0.5rem; }
+  footer .foot-logo em { color: #97C459; font-style: italic; }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 1.5rem; }
+
+  /* CART */
+  .cart-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.35); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 380px; max-width: 95vw; background: var(--surface); z-index: 201; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.32,0,0.2,1); display: flex; flex-direction: column; box-shadow: -8px 0 40px rgba(0,0,0,0.08); }
+  .cart-panel.open { transform: translateX(0); }
+  .cart-header { padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .cart-header h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; }
+  .close-btn { width: 32px; height: 32px; border: 1px solid var(--border); background: none; border-radius: 8px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  .close-btn:hover { background: var(--bg); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+  .cart-empty { text-align: center; padding: 3rem 0; color: var(--muted); font-size: 14px; }
+  .cart-empty .empty-icon { font-size: 40px; margin-bottom: 0.75rem; }
+  .cart-item { display: flex; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); align-items: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .cart-item-price { font-size: 13px; color: var(--muted); }
+  .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+  .qty-btn { width: 26px; height: 26px; border: 1px solid var(--border); background: none; border-radius: 6px; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; color: var(--text); }
+  .qty-btn:hover { background: var(--bg); }
+  .qty-num { font-size: 14px; font-weight: 500; min-width: 20px; text-align: center; }
+  .cart-footer { padding: 1.5rem; border-top: 1px solid var(--border); }
+  .cart-total { display: flex; justify-content: space-between; font-weight: 500; font-size: 16px; margin-bottom: 1.25rem; }
+  .checkout-btn { width: 100%; background: var(--accent); color: white; border: none; padding: 0.9rem; border-radius: var(--r); font-family: var(--sans); font-size: 15px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; }
+  .checkout-btn:hover { opacity: 0.85; }
+  .cart-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 0.75rem; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--text); color: white; padding: 0.65rem 1.25rem; border-radius: 100px; font-size: 14px; transition: transform 0.3s; z-index: 300; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ORDER MODAL */
+  .modal-overlay { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; padding: 1rem; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--surface); border-radius: 20px; padding: 2.5rem; max-width: 460px; width: 100%; transform: scale(0.94); transition: transform 0.3s; }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal h3 { font-family: var(--serif); font-size: 28px; font-weight: 300; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--muted); }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 10px; font-family: var(--sans); font-size: 14px; background: var(--bg); color: var(--text); outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .modal-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+  .modal-actions button { flex: 1; padding: 0.8rem; border-radius: 100px; font-family: var(--sans); font-size: 15px; cursor: pointer; }
+
+  /* SUCCESS */
+  .success-screen { text-align: center; padding: 1rem 0; }
+  .success-icon { font-size: 56px; margin-bottom: 1rem; }
+  .success-screen h3 { font-family: var(--serif); font-size: 28px; margin-bottom: 0.5rem; }
+  .success-screen p { color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-tag { animation: fadeUp 0.5s ease both; }
+  .hero h1 { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero p { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-ctas { animation: fadeUp 0.5s 0.3s ease both; }
+  .hero-scroll { animation: fadeUp 0.5s 0.5s ease both; }
+</style>
+</head>
+<body>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br/>Add dishes from the menu!</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="checkout-btn" onclick="openOrder()">Place Order →</button>
+    <p class="cart-note">Free delivery on orders above ₹499</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="orderModal">
+  <div class="modal" id="modalContent">
+    <h3>Complete your order</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Your Name</label><input type="text" id="custName" placeholder="Ravi Kumar"/></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="custPhone" placeholder="+91 98765 43210"/></div>
+    </div>
+    <div class="form-group"><label>Delivery Address</label><textarea rows="2" id="custAddr" placeholder="House no., Street, Area, City..."></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>Payment</label><select id="custPay"><option>Cash on Delivery</option><option>UPI / GPay</option><option>Credit / Debit Card</option><option>Net Banking</option></select></div>
+      <div class="form-group"><label>Delivery Time</label><select><option>ASAP (~30 min)</option><option>In 1 hour</option><option>Schedule for later</option></select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeOrder()">Cancel</button>
+      <button class="btn-primary" onclick="confirmOrder()">Confirm Order 🎉</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">Mosaic<span>Kitchen</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Open Now · Coimbatore</div>
+  <h1>Where every<br/>cuisine tells a <em>story</em></h1>
+  <p>From South Indian classics to Continental favourites — experience the world's flavours crafted fresh, delivered to your door.</p>
+  <div class="hero-ctas">
+    <a href="#menu" class="btn-primary">Order Now</a>
+    <a href="#about" class="btn-outline">Our Story</a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll to explore</div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Dishes on Menu</div></div>
+  <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Average Rating</div></div>
+  <div class="stat"><div class="stat-num">30 min</div><div class="stat-label">Avg. Delivery</div></div>
+  <div class="stat"><div class="stat-num">2,000+</div><div class="stat-label">Happy Customers</div></div>
+</div>
+
+<section id="menu" style="background:var(--bg);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Our Menu</div>
+      <h2 class="section-title">Fresh dishes, <em>daily</em></h2>
+    </div>
+    <div class="menu-tabs" id="menuTabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--surface);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual"><div class="plate-art">🍽️</div></div>
+      <div>
+        <div class="section-tag">About Us</div>
+        <h2 class="section-title">Food made with<br/><em>genuine care</em></h2>
+        <p style="color:var(--muted);margin-top:1rem;line-height:1.8;">At Mosaic Kitchen, we believe great food brings people together. Every dish is prepared fresh using locally sourced ingredients and time-honoured recipes from across the world.</p>
+        <div class="about-features">
+          <div class="feature-item"><div class="feature-icon">🌿</div><div class="feature-text"><h4>Fresh Ingredients</h4><p>Locally sourced, delivered fresh every morning.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">👨‍🍳</div><div class="feature-text"><h4>Expert Chefs</h4><p>Experienced cooks specialising in multi-cuisine recipes.</p></div></div>
+          <div class="feature-item"><div class="feature-icon">🚀</div><div class="feature-text"><h4>Fast Delivery</h4><p>Hot food at your door in 30 minutes or less.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Reviews</div>
+      <h2 class="section-title">What our guests <em>say</em></h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"The butter chicken was absolutely divine. Better than any restaurant I've visited in the city. Delivery was super fast too!"</p><div class="review-author">— Ananya S., Coimbatore</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Ordered the pasta and the prawn fried rice together — both were incredible. Consistent quality every single time."</p><div class="review-author">— Karthik M., RS Puram</div></div>
+      <div class="review-card"><div class="stars">★★★★☆</div><p class="review-text">"Great variety of cuisines in one place. The paneer dishes are a must-try. Packaging is very neat and clean."</p><div class="review-author">— Priya R., Gandhipuram</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title">Come visit or <em>order online</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-item"><div class="info-icon">📍</div><div class="info-text"><h4>Address</h4><p>42, Nehru Street, RS Puram<br/>Coimbatore – 641002, Tamil Nadu</p></div></div>
+        <div class="info-item"><div class="info-icon">🕐</div><div class="info-text"><h4>Hours</h4><p>Mon – Sat: 11:00 AM – 10:30 PM<br/>Sunday: 11:00 AM – 9:00 PM</p></div></div>
+        <div class="info-item"><div class="info-icon">📞</div><div class="info-text"><h4>Phone</h4><p>+91 98765 43210</p></div></div>
+        <div class="info-item"><div class="info-icon">✉️</div><div class="info-text"><h4>Email</h4><p>hello@mosaickitchen.in</p></div></div>
+      </div>
+      <div class="map-placeholder">
+        <span style="font-size:36px;">🗺️</span>
+        <p>42, Nehru Street, RS Puram, Coimbatore</p>
+        <a href="https://maps.google.com/?q=RS+Puram+Coimbatore" target="_blank" class="btn-outline" style="font-size:13px;padding:0.5rem 1.25rem;">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Mosaic<em>Kitchen</em></div>
+  <p>© 2025 Mosaic Kitchen. All rights reserved.<br/>Made with ❤️ in Coimbatore.</p>
+</footer>
+
+<script>
+const MENU = {
+  "South Indian": [
+    { id:1, name:"Masala Dosa", desc:"Crispy dosa with spiced potato filling & chutneys", price:89, emoji:"🫓", type:"veg" },
+    { id:2, name:"Idli Sambar", desc:"Soft steamed idlis with aromatic sambar & coconut chutney", price:69, emoji:"🍱", type:"veg" },
+    { id:3, name:"Chettinad Chicken", desc:"Spicy Chettinad-style chicken in bold whole spices", price:199, emoji:"🍗", type:"non" },
+    { id:4, name:"Prawn Biryani", desc:"Fragrant basmati rice layered with fresh coastal prawns", price:279, emoji:"🦐", type:"non" },
+    { id:5, name:"Ven Pongal", desc:"Creamy rice & moong dal with pepper & ghee tempering", price:79, emoji:"🍚", type:"veg" },
+    { id:6, name:"Rasam Rice", desc:"Tangy pepper rasam served with steamed rice & papad", price:99, emoji:"🍲", type:"veg" },
+  ],
+  "North Indian": [
+    { id:7, name:"Butter Chicken", desc:"Tender chicken in rich, creamy tomato-cashew gravy", price:229, emoji:"🍛", type:"non" },
+    { id:8, name:"Paneer Tikka Masala", desc:"Chargrilled paneer cubes in vibrant masala sauce", price:189, emoji:"🧀", type:"veg" },
+    { id:9, name:"Dal Makhani", desc:"Slow-cooked black lentils with butter & cream", price:159, emoji:"🫘", type:"veg" },
+    { id:10, name:"Garlic Naan", desc:"Freshly baked naan brushed with garlic butter & herbs", price:49, emoji:"🫓", type:"veg" },
+    { id:11, name:"Chicken Biryani", desc:"Hyderabadi-style dum biryani served with raita & salan", price:249, emoji:"🍚", type:"non" },
+    { id:12, name:"Palak Paneer", desc:"Cottage cheese in smooth spiced spinach gravy", price:169, emoji:"🥬", type:"veg" },
+  ],
+  "Continental": [
+    { id:13, name:"Chicken Alfredo Pasta", desc:"Creamy white sauce pasta with grilled chicken strips", price:219, emoji:"🍝", type:"non" },
+    { id:14, name:"Penne Arrabbiata", desc:"Penne in spicy tomato sauce with fresh basil", price:179, emoji:"🍅", type:"veg" },
+    { id:15, name:"Club Sandwich", desc:"Triple-decker with chicken, egg, lettuce & cheese", price:159, emoji:"🥪", type:"non" },
+    { id:16, name:"Mushroom Risotto", desc:"Creamy arborio rice with wild mushrooms & parmesan", price:209, emoji:"🍄", type:"veg" },
+    { id:17, name:"Grilled Fish Fillet", desc:"Pan-seared fish with herb butter & sautéed veggies", price:269, emoji:"🐟", type:"non" },
+    { id:18, name:"Veg Quiche", desc:"Buttery pastry filled with cheese & seasonal vegetables", price:149, emoji:"🥧", type:"veg" },
+  ],
+  "Chinese": [
+    { id:19, name:"Veg Fried Rice", desc:"Wok-tossed rice with fresh vegetables & soy sauce", price:129, emoji:"🍚", type:"veg" },
+    { id:20, name:"Chicken Manchurian", desc:"Crispy chicken balls in tangy Manchurian gravy", price:189, emoji:"🍗", type:"non" },
+    { id:21, name:"Veg Spring Rolls", desc:"Crispy rolls filled with seasoned mixed vegetables", price:109, emoji:"🥢", type:"veg" },
+    { id:22, name:"Honey Chilli Potato", desc:"Crispy potato fingers tossed in honey chilli sauce", price:129, emoji:"🥔", type:"veg" },
+    { id:23, name:"Prawn Noodles", desc:"Hakka noodles stir-fried with fresh prawns & veggies", price:219, emoji:"🍜", type:"non" },
+    { id:24, name:"Hot & Sour Soup", desc:"Classic Chinese soup with mushrooms, tofu & bamboo", price:89, emoji:"🥣", type:"veg" },
+  ],
+  "Desserts": [
+    { id:25, name:"Gulab Jamun", desc:"Soft milk solids dumplings in rose-scented sugar syrup", price:69, emoji:"🍮", type:"veg" },
+    { id:26, name:"Chocolate Lava Cake", desc:"Warm chocolate cake with a gooey molten centre", price:149, emoji:"🍫", type:"veg" },
+    { id:27, name:"Mango Panna Cotta", desc:"Silky Italian cream dessert with fresh mango coulis", price:129, emoji:"🥭", type:"veg" },
+    { id:28, name:"Ice Cream (2 scoops)", desc:"Choose from Vanilla, Chocolate, or Strawberry", price:89, emoji:"🍨", type:"veg" },
+  ]
+};
+
+let cart = {};
+let activeTab = Object.keys(MENU)[0];
+
+function renderTabs() {
+  const tabs = document.getElementById('menuTabs');
+  tabs.innerHTML = Object.keys(MENU).map(cat =>
+    `<button class="tab-btn ${cat===activeTab?'active':''}" onclick="switchTab('${cat}')">${cat}</button>`
+  ).join('');
+}
+
+function switchTab(cat) {
+  activeTab = cat;
+  renderTabs();
+  renderMenu();
+}
+
+function renderMenu() {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = MENU[activeTab].map(dish => `
+    <div class="menu-card">
+      <div class="dish-emoji">${dish.emoji}</div>
+      <div class="dish-info">
+        <div class="dish-name">
+          <span class="veg-dot ${dish.type}"></span>
+          ${dish.name}
+        </div>
+        <div class="dish-desc">${dish.desc}</div>
+        <div class="dish-footer">
+          <div class="dish-price">₹${dish.price}</div>
+          <button class="add-btn" onclick="addToCart(${dish.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function findDish(id) {
+  for (const cat of Object.values(MENU)) {
+    const d = cat.find(x => x.id === id);
+    if (d) return d;
+  }
+}
+
+function addToCart(id) {
+  const dish = findDish(id);
+  if (!dish) return;
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  showToast(`${dish.emoji} ${dish.name} added!`);
+}
+
+function changeQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total = Object.keys(cart).reduce((s, id) => s + findDish(+id).price * cart[id], 0);
+  const count = Object.values(cart).reduce((s, q) => s + q, 0);
+  document.getElementById('cartCount').textContent = count;
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+  if (!count) {
+    itemsEl.innerHTML = '<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br/>Add dishes from the menu!</p></div>';
+    footerEl.style.display = 'none';
+  } else {
+    itemsEl.innerHTML = Object.keys(cart).map(id => {
+      const d = findDish(+id);
+      return `<div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${d.emoji} ${d.name}</div>
+          <div class="cart-item-price">₹${d.price} × ${cart[id]} = ₹${d.price * cart[id]}</div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+          <span class="qty-num">${cart[id]}</span>
+          <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+        </div>
+      </div>`;
+    }).join('');
+    document.getElementById('cartTotal').textContent = '₹' + total;
+    footerEl.style.display = 'block';
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartPanel').classList.toggle('open');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function openOrder() {
+  if (!Object.keys(cart).length) return;
+  toggleCart();
+  document.getElementById('orderModal').classList.add('open');
+}
+
+function closeOrder() {
+  document.getElementById('orderModal').classList.remove('open');
+}
+
+function confirmOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const addr = document.getElementById('custAddr').value.trim();
+  if (!name || !phone || !addr) { showToast('⚠️ Please fill in all fields'); return; }
+  document.getElementById('modalContent').innerHTML = `
+    <div class="success-screen">
+      <div class="success-icon">🎉</div>
+      <h3>Order Placed!</h3>
+      <p>Thank you, <strong>${name}</strong>!<br/>Your order is being prepared and will arrive in ~30 minutes.<br/><br/>We'll call you on <strong>${phone}</strong> to confirm.</p>
+      <br/>
+      <button class="btn-primary" onclick="closeOrder();resetCart();" style="margin-top:1rem;">Back to Menu</button>
+    </div>`;
+}
+
+function resetCart() {
+  cart = {};
+  updateCartUI();
+  document.getElementById('modalContent').innerHTML = `
+    <h3>Complete your order</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Your Name</label><input type="text" id="custName" placeholder="Ravi Kumar"/></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="custPhone" placeholder="+91 98765 43210"/></div>
+    </div>
+    <div class="form-group"><label>Delivery Address</label><textarea rows="2" id="custAddr" placeholder="House no., Street, Area, City..."></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>Payment</label><select id="custPay"><option>Cash on Delivery</option><option>UPI / GPay</option><option>Credit / Debit Card</option></select></div>
+      <div class="form-group"><label>Delivery Time</label><select><option>ASAP (~30 min)</option><option>In 1 hour</option><option>Schedule for later</option></select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeOrder()">Cancel</button>
+      <button class="btn-primary" onclick="confirmOrder()">Confirm Order 🎉</button>
+    </div>`;
+}
+
+renderTabs();
+renderMenu();
+</script>
+</body>
+</html>
